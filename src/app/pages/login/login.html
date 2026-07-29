@@ -1,0 +1,52 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Selamat Datang</h1>
+      <p>Masuk ke akun Anda</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="anda@contoh.com"
+          [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small class="error">
+            @if (form.controls.email.errors?.['required']) { Email wajib diisi }
+            @else if (form.controls.email.errors?.['email']) { Masukkan email yang valid }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Kata Sandi</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+          [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="error">
+            @if (form.controls.password.errors?.['required']) { Kata sandi wajib diisi }
+            @else if (form.controls.password.errors?.['minlength']) {
+              Minimal {{ form.controls.password.errors?.['minlength'].requiredLength }} karakter
+            }
+          </small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">Masuk</button>
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/">Kembali ke Beranda</a>
+    </div>
+  </div>
+</div>
