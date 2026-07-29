@@ -1,0 +1,83 @@
+<div class="register-wrapper">
+  <div class="register-card">
+    <div class="register-header">
+      <h1>Buat Akun</h1>
+      <p>Daftar untuk memulai</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="field">
+        <label for="namaLengkap">Nama Lengkap</label>
+        <input
+          id="namaLengkap"
+          type="text"
+          formControlName="namaLengkap"
+          placeholder="Nama Anda"
+          [class.invalid]="form.controls.namaLengkap.invalid && form.controls.namaLengkap.touched"
+        />
+        @if (form.controls.namaLengkap.invalid && form.controls.namaLengkap.touched) {
+          <small class="error">Nama lengkap wajib diisi</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="anda@contoh.com"
+          [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small class="error">
+            @if (form.controls.email.errors?.['required']) { Email wajib diisi }
+            @else if (form.controls.email.errors?.['email']) { Masukkan email yang valid }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Kata Sandi</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+          [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="error">
+            @if (form.controls.password.errors?.['required']) { Kata sandi wajib diisi }
+            @else if (form.controls.password.errors?.['minlength']) {
+              Minimal {{ form.controls.password.errors?.['minlength'].requiredLength }} karakter
+            }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="konfirmasiPassword">Konfirmasi Kata Sandi</label>
+        <input
+          id="konfirmasiPassword"
+          type="password"
+          formControlName="konfirmasiPassword"
+          placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+          [class.invalid]="form.controls.konfirmasiPassword.invalid && form.controls.konfirmasiPassword.touched"
+        />
+        @if (form.controls.konfirmasiPassword.invalid && form.controls.konfirmasiPassword.touched) {
+          <small class="error">
+            @if (form.controls.konfirmasiPassword.errors?.['required']) { Konfirmasi kata sandi wajib diisi }
+            @else if (form.controls.konfirmasiPassword.errors?.['matchPassword']) { Kata sandi tidak cocok }
+          </small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">Daftar</button>
+    </form>
+
+    <div class="register-footer">
+      <p>Sudah punya akun? <a routerLink="/login">Masuk</a></p>
+    </div>
+  </div>
+</div>
