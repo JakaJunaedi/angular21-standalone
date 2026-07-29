@@ -1,0 +1,52 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to your account</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small class="error">
+            @if (form.controls.email.errors?.['required']) { Email is required }
+            @else if (form.controls.email.errors?.['email']) { Enter a valid email }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+          [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="error">
+            @if (form.controls.password.errors?.['required']) { Password is required }
+            @else if (form.controls.password.errors?.['minlength']) {
+              Minimum {{ form.controls.password.errors?.['minlength'].requiredLength }} characters
+            }
+          </small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">Sign In</button>
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/">Back to Home</a>
+    </div>
+  </div>
+</div>
