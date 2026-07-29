@@ -1,12 +1,65 @@
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <h1>Hello, {{ title() }}</h1>
-      <p>Your app is ready.</p>
+<header class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-inner">
+    <a routerLink="/" class="logo">ngApp</a>
+    <nav class="nav-links">
+      <a routerLink="/" class="nav-link">Beranda</a>
+      <a href="#features" class="nav-link">Fitur</a>
+      <a routerLink="/login" class="nav-link">Masuk</a>
+      <a routerLink="/register" class="nav-link nav-cta">Daftar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Selamat Datang di <span class="highlight">ngApp</span></h1>
+      <p class="hero-sub">
+        Aplikasi modern berbasis Angular 21 dengan standalone components,
+        SSR, dan reactive forms. Dibangun dengan TypeScript dan SCSS.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn btn-primary">Mulai</a>
+        <a href="#features" class="btn btn-outline">Pelajari Lebih Lanjut</a>
+      </div>
     </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <a routerLink="/login" class="pill">Login</a>
+  </section>
+
+  <section id="features" class="features">
+    <h2 class="section-title">Mengapa ngApp?</h2>
+    <p class="section-sub">Dibangun dengan teknologi terkini untuk pengalaman terbaik.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Cepat</h3>
+        <p>ESBuild + Vite bundling untuk waktu build dan reload yang instan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Aman</h3>
+        <p>SSR dengan Angular 21 untuk keamanan dan SEO yang optimal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Responsif</h3>
+        <p>Tampilan sempurna di desktop, tablet, maupun ponsel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Modern</h3>
+        <p>Standalone components, signals, reactive forms — tanpa NgModule.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 ngApp. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://angular.dev" target="_blank" rel="noopener">Angular</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-</main>
+</footer>
